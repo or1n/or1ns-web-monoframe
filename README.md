@@ -1,12 +1,16 @@
 # Monoframe
 
-The website of Monoframe, design and photography. Rebuilt on the shared UI of my other web apps, so it has the same header, layout options, light and dark mode and English/Dutch switch.
+The front page of Monoframe: a digital business card and short resume of Orin Nickolay Mons. One page in English and Dutch:
 
-| Page | What |
+| Part | What |
 |---|---|
-| Home | Name and tagline |
-| Photo, Design, Maker | Placeholders for the portfolio and the about page |
-| Contact | Email, phone and WhatsApp |
+| Hero | Name, roles, short bio, KvK and place |
+| Contact | Email and phone (with copy), WhatsApp, GitHub, save as vCard |
+| What I do | Six capabilities with their tools |
+| Selected work | Projects with their stack |
+| Experience and education | Timeline with a Work / Education filter, and the long-term roots |
+
+A floating dock at the bottom holds light/dark, EN/NL, Contact and Save contact. Printing gives a clean A4 page.
 
 ## Run
 
@@ -19,8 +23,8 @@ Then open http://127.0.0.1:8790/. Needs Node 22 or newer; no packages to install
 ## How it is built
 
 - Plain HTML, CSS and JavaScript modules; no framework or build step.
-- Design, header and translations come from [or1ns-web-shared](https://github.com/or1n/or1ns-web-shared): `ui-monoframe.css` (black and white with one accent), `shell.mjs`, `i18n-dom.mjs`.
-- The visitor can pick the accent colour; it is remembered in the browser.
+- The look and behaviour come from the site kit in [or1ns-web-shared](https://github.com/or1n/or1ns-web-shared): `design/site.css` (bento grid, cards with a cursor spotlight, chips, dock, timeline, print) and `js/site-kit.mjs` (theme, language, reveal on scroll, copy, vCard).
+- This repo holds only the content (`js/content.mjs`, English and Dutch), the layout of this page (`js/site.mjs`) and a few page styles.
 - `server.mjs` serves the site and `/shared/` with a strict Content Security Policy. Any static web server can host the same files instead.
 
 Replaces the earlier Next.js version (monoframe-app).

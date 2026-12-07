@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Monoframe: design and photography.">
+<meta name="color-scheme" content="light dark">
+<title>Monoframe</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/shared/design/ui-monoframe.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=1">
+</head>
+<body>
+<div class="frame">
+<header class="topbar">
+  <div class="brand">
+    <img class="brand__icon" src="assets/icon.svg" alt="" width="28" height="28">
+    <div><h1>Monoframe</h1><p class="brand__sub">Design and photography</p></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Pages" id="tabs">
+    <button class="tab" role="tab" data-view="home" data-icon="◼" aria-selected="true">Home</button>
+    <button class="tab" role="tab" data-view="photo" data-icon="◉" aria-selected="false" tabindex="-1">Photo</button>
+    <button class="tab" role="tab" data-view="design" data-icon="◆" aria-selected="false" tabindex="-1">Design</button>
+    <button class="tab" role="tab" data-view="maker" data-icon="✎" aria-selected="false" tabindex="-1">Maker</button>
+    <button class="tab" role="tab" data-view="contact" data-icon="✉" aria-selected="false" tabindex="-1">Contact</button>
+  </nav>
+  <div class="topbar__actions"></div>
+</header>
+
+<main class="app-content mf">
+  <section class="mf-view mf-hero" data-page="home">
+    <p class="mf-hero__title" aria-label="Monoframe">MONOFRAME</p>
+    <p class="mf-hero__sub">design and photography</p>
+  </section>
+  <section class="mf-view" data-page="photo" hidden><h2 class="mf-title">Photo</h2><p class="muted">Placeholder.</p></section>
+  <section class="mf-view" data-page="design" hidden><h2 class="mf-title">Design</h2><p class="muted">Placeholder.</p></section>
+  <section class="mf-view" data-page="maker" hidden><h2 class="mf-title">Maker</h2><p class="muted">Placeholder.</p></section>
+  <section class="mf-view" data-page="contact" hidden>
+    <h2 class="mf-title">Contact</h2>
+    <ul class="mf-contact">
+      <li><span class="muted">Email</span><a href="mailto:info@monoframe.nl" data-no-translate>info@monoframe.nl</a></li>
+      <li><span class="muted">Phone</span><a href="tel:+31682750609" data-no-translate>+31 (0) 6 8275 0609</a></li>
+      <li><span class="muted">WhatsApp</span><a href="https://wa.me/31682750609" rel="noopener" target="_blank" data-no-translate>wa.me/31682750609</a></li>
+    </ul>
+  </section>
+  <div class="mf-accent" role="group" aria-label="Accent colour"></div>
+</main>
+</div>
+<script type="module" src="js/site.mjs?v=1"></script>
+<script type="module" src="/shared/js/suite-bar.mjs?app=monoframe&suite=monoframe"></script>
+</body>
+</html>

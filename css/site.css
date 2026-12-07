@@ -1,11 +1,35 @@
-/* Monoframe: only what is this site's own; the rest comes from /shared/design (ui-monoframe.css, shell=minimal). One page, no clicks needed. */
-.mf { min-height: calc(100vh - 6rem); display: grid; align-content: center; justify-items: center; gap: var(--space-6, 2.5rem); padding-block: var(--space-6, 2rem); text-align: center; }
-.mf-hero { display: grid; gap: var(--space-3, .75rem); }
-.mf-hero__title { margin: 0; font-size: clamp(2.5rem, 10vw, 7rem); font-weight: 900; letter-spacing: 0.25em; line-height: 1.1; user-select: none; }
-.mf-hero__sub { margin: 0; font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 300; font-style: italic; letter-spacing: 0.1em; text-transform: lowercase; color: var(--muted); }
-.mf-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-5, 1.5rem); }
-.mf-contact li { display: grid; gap: .15rem; }
-.mf-contact a { font-size: 1.1rem; color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--muted); }
-.mf-contact a:hover { border-color: var(--fg); }
-@media (prefers-reduced-motion: no-preference) { .mf { animation: mf-in .6s ease both; } }
-@keyframes mf-in { from { opacity: 0; } to { opacity: 1; } }
+/* Monoframe: only what is this page's own. The grid, cards, chips, dock, timeline, theme and print come from /shared/design/site.css. */
+
+/* hero: the name large, the roles as a line of titles */
+.mf-hero { display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; }
+.mf-name { font-size: clamp(2.1rem, 5.4vw, 4.1rem) !important; line-height: 1.02; letter-spacing: -.035em !important; font-weight: 750 !important; }
+.mf-roles { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 16px 0 0; padding: 0; list-style: none; font-size: clamp(.95rem, 1.6vw, 1.1rem); font-weight: 500; }
+.mf-roles li:not(:last-child)::after { content: "·"; margin: 0 .6em; color: var(--sk-faint); }
+.mf-bio { max-width: 62ch; margin-top: 18px !important; font-size: 15.5px; }
+
+/* contact */
+.mf-contact { display: flex; flex-direction: column; }
+.mf-contact .sk-rows { flex: 1; }
+.mf-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+/* capability cards */
+.mf-cap { display: flex; flex-direction: column; gap: 10px; min-height: 260px; }
+.mf-cap .sk-meta { margin-top: auto; padding-top: 6px; }
+.mf-ico { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 6px; border: 1px solid var(--sk-line); border-radius: 12px; background: var(--sk-surface-2); transition: border-color .35s var(--sk-ease), color .35s var(--sk-ease); }
+.mf-ico svg { width: 20px; height: 20px; }
+.mf-cap:hover .mf-ico { border-color: var(--sk-accent-soft); color: var(--sk-accent); }
+
+/* projects */
+.mf-project { display: flex; flex-direction: column; gap: 10px; min-height: 190px; }
+.mf-project .sk-meta { margin-top: auto; }
+
+/* experience */
+.mf-path__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mf-path__head .sk-kicker { margin: 0; }
+.mf-roots { display: flex; flex-direction: column; gap: 14px; }
+.mf-roots__big { margin: 0 !important; font: 600 clamp(1.6rem, 3vw, 2.2rem)/1 var(--sk-mono); letter-spacing: -.02em; color: var(--sk-fg) !important; }
+
+/* theme button: the moon in dark mode, the sun in light mode */
+:root[data-theme="dark"] .mf-sun, :root[data-theme="light"] .mf-moon { display: none; }
+
+.mf-foot { margin-top: 40px; font: 500 11.5px/1.5 var(--sk-mono); color: var(--sk-faint); text-align: center; }

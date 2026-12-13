@@ -5,7 +5,7 @@ import { readFile, stat } from "node:fs/promises";
 import { join, dirname, normalize, extname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createSuite } from "../shared/node/suite-server.mjs";
-import { TYPES } from "../shared/node/http.mjs";
+import { TYPES, servable } from "../shared/node/http.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8790;
@@ -18,6 +18,7 @@ async function site(req, res) {
   if (!rel || rel.endsWith("/")) rel += "index.html";
   const file = normalize(join(HERE, rel));
   if (!file.startsWith(HERE + sep) || PRIVATE.test(rel)) return send(req, res, 403, "Forbidden", "text/plain; charset=utf-8");
+  if (!servable(rel)) return send(req, res, 404, "Not found", "text/plain; charset=utf-8");
   try {
     if (!(await stat(file)).isFile()) throw new Error("not a file");
     res.setHeader("Cache-Control", "no-cache");

@@ -9,6 +9,7 @@
 import { initSite, vcard, download } from "/shared/js/site-kit.mjs";
 import { TEXT, CONTACT, STACK } from "./content.mjs";
 import { html, svg as svgT, nothing, fresh } from "/shared/js/view.mjs";
+/** @param {string} s @returns {any} */
 const $ = (s) => document.querySelector(s);
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -111,14 +112,14 @@ function render(lang) {
 
 // timeline filter: only hides rows, no redraw
 document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-filter]"); if (!b) return;
+  const b = /** @type {any} */ (e.target).closest("[data-filter]"); if (!b) return;
   filter = b.dataset.filter;
   b.parentElement.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-  document.querySelectorAll(".sk-tl").forEach((li) => { li.hidden = filter !== "all" && li.dataset.kind !== filter; });
+  document.querySelectorAll(".sk-tl").forEach((li) => { /** @type {any} */ (li).hidden = filter !== "all" && /** @type {any} */ (li).dataset.kind !== filter; });
 });
 
 // save contact: a vCard made in the page
 const saveVcf = () => download("monoframe.vcf", vcard({ first: "Orin", last: "Mons", name: "Orin Nickolay Mons", org: "Monoframe", title: TEXT[site.lang].roles.slice(0, 3).join(", "), email: CONTACT.email, phone: CONTACT.tel, url: CONTACT.github, city: "Harderwijk", country: "Netherlands", note: "KvK " + CONTACT.kvk }), "text/vcard");
-document.addEventListener("click", (e) => { if (e.target.closest("[data-vcf], #dock-vcf")) saveVcf(); });
+document.addEventListener("click", (e) => { if (/** @type {any} */ (e.target).closest("[data-vcf], #dock-vcf")) saveVcf(); });
 
 const site = initSite({ key: "monoframe", langs: ["en", "nl"], render });

@@ -1,6 +1,38 @@
 # Monoframe (or1ns-web-monoframe)
 
+**A bilingual business-card site for a design and photography studio**
 
+<!-- showcase:begin -->
+
+[![Open repo](https://img.shields.io/badge/Open%20repo-or1ns--web--monoframe-2ea043?style=for-the-badge&logo=github)](https://github.com/or1n/or1ns-web-monoframe)
+
+**MSClassic:** Hub (Wiki) (public after history clean-up) · [Sin Builder](https://github.com/or1n/or1ns-web-msclassic-sin-builder) · [Scroll Lab](https://github.com/or1n/or1ns-web-msclassic-scroll-lab) · [Market](https://github.com/or1n/or1ns-web-msclassic-market) · NX Portfolio (public after history clean-up) · [Chrome extension](https://github.com/or1n/or1ns-web-msclassic-market-chromium-extension) · [Tray](https://github.com/or1n/or1ns-web-msclassic-tray)  
+**Personal:** [Planner](https://github.com/or1n/or1ns-web-personal-planner) · Resume Builder (public after history clean-up) · [Invoices](https://github.com/or1n/or1ns-web-personal-invoices) · [Expense Splitter](https://github.com/or1n/or1ns-web-personal-splitter) · [App Inventory](https://github.com/or1n/or1ns-web-personal-app-inventory) · [Tray](https://github.com/or1n/or1ns-web-personal-tray)  
+**Monoframe:** [Monoframe site](https://github.com/or1n/or1ns-web-monoframe)  
+**Shared base:** Shared UI/UX library (public after history clean-up)
+
+**Theme.** A flat, non-pixel theme with its own loading screen. The pixel-art style is only for the MapleStory Classic web apps, MWatch and the Chrome extension.
+
+### How Monoframe works
+
+![How Monoframe works](docs/diagrams/how-it-works.svg)
+
+### Screenshots
+
+| Screenshot (planned) | File | What it shows |
+| --- | --- | --- |
+| 01-hero | `docs/screenshots/01-hero.png` | Hero block |
+| 02-work | `docs/screenshots/02-work.png` | Selected work |
+| 99-light | `docs/screenshots/99-light.png` | Light theme |
+
+Dark theme, transparent PNG, one isolated element, rounded corners, tight crop; one light-theme shot per repo.
+<!-- screenshot slot: uncomment when the files exist
+![01-hero.png](docs/screenshots/01-hero.png)
+![02-work.png](docs/screenshots/02-work.png)
+![99-light.png](docs/screenshots/99-light.png)
+-->
+
+<!-- showcase:end -->
 
 The front page of Monoframe: a digital business card and short resume of Orin Nickolay Mons, in English and Dutch.
 
@@ -20,7 +52,7 @@ node server.mjs
 ```
 Then open http://127.0.0.1:8790/. Needs Node 22 or newer; no packages.
 
-## What is different in this repo
+## How it works and how it is coded
 - **A static site, not an app.** No database, no API, no user data. Plain HTML, CSS and ES modules; no framework or build step. It replaced the earlier Next.js version.
 - **Content is data.** `js/content.mjs` holds every text in English and Dutch; `js/site.mjs` lays out the page; the look and behaviour (bento grid, spotlight cards, dock, timeline, print CSS, theme, language, reveal on scroll, copy, vCard) come from the shared site kit: `shared/design/site.css` and `shared/js/site-kit.mjs`.
 - **Served by the shared suite server** (`createSuite`, port 8790) with the strict CSP and Trusted Types of every suite. `server.mjs` serves only page files (allow-list by extension, `server.mjs`, `tray` and `data` refused) and `/shared/`; pages carry fingerprinted `?v=` links and js/css with the current fingerprint are kept a year (`serveAppFile` in `shared/node/asset-links.mjs`); the page itself is `no-cache` (ETag, 304) and JS imports stay plain, so they revalidate. Any static web server can host the same files with `/shared/` next to them.

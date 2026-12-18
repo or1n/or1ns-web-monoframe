@@ -1,6 +1,8 @@
 # Monoframe (or1ns-web-monoframe)
 
-The front page of Monoframe: a digital business card and short resume of Orin Nickolay Mons. One page in English and Dutch:
+
+
+The front page of Monoframe: a digital business card and short resume of Orin Nickolay Mons, in English and Dutch.
 
 | Part | What |
 |---|---|
@@ -10,21 +12,16 @@ The front page of Monoframe: a digital business card and short resume of Orin Ni
 | Selected work | Projects with their stack |
 | Experience and education | Timeline with a Work / Education filter, and the long-term roots |
 
-A floating dock at the bottom holds light/dark, EN/NL, Contact and Save contact. Printing gives a clean A4 page.
+A floating dock holds light/dark, EN/NL, Contact and Save contact. Printing gives a clean A4 page.
 
 ## Run
-
-```bash
+```
 node server.mjs
 ```
+Then open http://127.0.0.1:8790/. Needs Node 22 or newer; no packages.
 
-Then open http://127.0.0.1:8790/. Needs Node 22 or newer; no packages to install.
-
-## How it is built
-
-- Plain HTML, CSS and JavaScript modules; no framework or build step.
-- The look and behaviour come from the site kit in [or1ns-web-shared](https://github.com/or1n/or1ns-web-shared): `design/site.css` (bento grid, cards with a cursor spotlight, chips, dock, timeline, print) and `js/site-kit.mjs` (theme, language, reveal on scroll, copy, vCard).
-- This repo holds only the content (`js/content.mjs`, English and Dutch), the layout of this page (`js/site.mjs`) and a few page styles.
-- `server.mjs` serves the site and `/shared/` with a strict Content Security Policy. Any static web server can host the same files instead.
-
-Replaces the earlier Next.js version (monoframe-app).
+## What is different in this repo
+- **A static site, not an app.** No database, no API, no user data. Plain HTML, CSS and ES modules; no framework or build step. It replaced the earlier Next.js version.
+- **Content is data.** `js/content.mjs` holds every text in English and Dutch; `js/site.mjs` lays out the page; the look and behaviour (bento grid, spotlight cards, dock, timeline, print CSS, theme, language, reveal on scroll, copy, vCard) come from the shared site kit: `shared/design/site.css` and `shared/js/site-kit.mjs`.
+- **Served by the shared suite server** (`createSuite`, port 8790) with the strict CSP and Trusted Types of every suite. `server.mjs` serves only page files (allow-list by extension, `server.mjs`, `tray` and `data` refused) and `/shared/`; site files are sent `no-cache` (revalidated by ETag). Any static web server can host the same files with `/shared/` next to them.
+- **No tests of its own**; its server logic is the shared suite server, covered by `shared/node/suite-server.test.mjs`.

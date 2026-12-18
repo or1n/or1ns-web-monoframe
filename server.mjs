@@ -1,13 +1,15 @@
 // Monoframe site on this PC: http://127.0.0.1:8790/  (the site itself, plus the shared design and scripts under /shared/).
 // It runs on the shared suite server (shared/node/suite-server.mjs): the same guard, script policy, write check and log as every suite.
 // For hosting, the same files can be served by any static web server with /shared/ next to them.
-import { readFile, stat } from "node:fs/promises";
-import { join, dirname, normalize, extname, sep } from "node:path";
+import { stat } from "node:fs/promises";
+import { join, dirname, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createSuite } from "../shared/node/suite-server.mjs";
-import { TYPES, servable } from "../shared/node/http.mjs";
+import { servable } from "../shared/node/http.mjs";
+import { serveAppFile } from "../shared/node/asset-links.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+const SHARED = join(HERE, "..", "shared");
 const PORT = Number(process.env.PORT) || 8790;
 const PRIVATE = /(^|[/\\])(server\.mjs|\.git|node_modules|tray|data)([/\\]|$)/;
 
@@ -21,8 +23,7 @@ async function site(req, res) {
   if (!servable(rel)) return send(req, res, 404, "Not found", "text/plain; charset=utf-8");
   try {
     if (!(await stat(file)).isFile()) throw new Error("not a file");
-    res.setHeader("Cache-Control", "no-cache");
-    return send(req, res, 200, await readFile(file), TYPES[extname(file).toLowerCase()] || "application/octet-stream");
+    return await serveAppFile(req, res, HERE, rel, SHARED);
   } catch { return send(req, res, 404, "Not found", "text/plain; charset=utf-8"); }
 }
 

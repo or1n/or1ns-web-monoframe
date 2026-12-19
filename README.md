@@ -17,29 +17,9 @@
 
 ![How Monoframe works](docs/diagrams/how-it-works.svg)
 
-### Screenshots
+![Monoframe site](docs/screenshots/00-app.png)
 
 **Stack.** Front end: static HTML, CSS and ES modules, flat non-pixel theme, bilingual. Back end: a small Node 26 static server on port 8790 (any static host works too).
-
-#### Hero block
-
-The top of the studio site: name, tagline and contact line, in the Dutch and English versions.
-
-<img src="docs/screenshots/01-hero.png" width="745" alt="Hero block">
-
-#### Selected work
-
-The work section: project cards with a title and a one-line description each.
-
-<img src="docs/screenshots/02-work.png" width="900" alt="Selected work">
-
-#### Light theme
-
-The same site in the light theme.
-
-<img src="docs/screenshots/99-light.png" width="745" alt="Light theme">
-
-Dark theme, transparent PNG, one isolated element, rounded corners, tight crop; one light-theme shot per repo.
 
 <!-- showcase:end -->
 
@@ -57,17 +37,28 @@ A floating dock holds light/dark, EN/NL, Contact and Save contact. Printing give
 
 ## Features
 
-### Page
-- Hero with name, roles, short bio, KvK and place.
-- Contact with copy buttons, WhatsApp, GitHub and a save as vCard.
-- Six capabilities with their tools, and selected work with each project's stack.
-- Experience and education timeline with a Work / Education filter.
+### Hero
+Name, roles, short bio, KvK number and place.
 
-### Comfort
-- English and Dutch.
-- Light and dark theme.
-- A floating dock with theme, language, Contact and Save contact.
-- A clean A4 page when printed.
+<img src="docs/screenshots/f1-hero.png" width="745" alt="Hero">
+
+### Contact
+Copy buttons, WhatsApp, GitHub and a save as vCard (not pictured here, to keep the contact details out of this README).
+
+### Experience and education
+A timeline with a Work / Education filter.
+
+<img src="docs/screenshots/f3-path.png" width="745" alt="Experience and education">
+
+### Roots
+A short line on where the work comes from.
+
+<img src="docs/screenshots/f4-roots.png" width="365" alt="Roots">
+
+### Dock
+Theme, language, Contact and Save contact, always in reach. English and Dutch, light and dark, and a clean A4 page when printed.
+
+<img src="docs/screenshots/f5-dock.png" width="350" alt="Dock">
 
 ## Tray
 

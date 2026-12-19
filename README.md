@@ -55,6 +55,20 @@ The front page of Monoframe: a digital business card and short resume of Orin Ni
 
 A floating dock holds light/dark, EN/NL, Contact and Save contact. Printing gives a clean A4 page.
 
+## Features
+
+### Page
+- Hero with name, roles, short bio, KvK and place.
+- Contact with copy buttons, WhatsApp, GitHub and a save as vCard.
+- Six capabilities with their tools, and selected work with each project's stack.
+- Experience and education timeline with a Work / Education filter.
+
+### Comfort
+- English and Dutch.
+- Light and dark theme.
+- A floating dock with theme, language, Contact and Save contact.
+- A clean A4 page when printed.
+
 ## Tray
 
 The Monoframe tray starts, stops and watches the site on port 8790.

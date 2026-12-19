@@ -19,18 +19,27 @@
 
 ### Screenshots
 
-| Screenshot | File | What it shows |
-| --- | --- | --- |
-| 01-hero | `docs/screenshots/01-hero.png` | Hero block |
-| 02-work | `docs/screenshots/02-work.png` | Selected work |
-| 99-light | `docs/screenshots/99-light.png` | Light theme |
+**Stack.** Front end: static HTML, CSS and ES modules, flat non-pixel theme, bilingual. Back end: a small Node 26 static server on port 8790 (any static host works too).
+
+#### Hero block
+
+The top of the studio site: name, tagline and contact line, in the Dutch and English versions.
+
+<img src="docs/screenshots/01-hero.png" width="745" alt="Hero block">
+
+#### Selected work
+
+The work section: project cards with a title and a one-line description each.
+
+<img src="docs/screenshots/02-work.png" width="900" alt="Selected work">
+
+#### Light theme
+
+The same site in the light theme.
+
+<img src="docs/screenshots/99-light.png" width="745" alt="Light theme">
 
 Dark theme, transparent PNG, one isolated element, rounded corners, tight crop; one light-theme shot per repo.
-
-![01-hero.png](docs/screenshots/01-hero.png)
-![02-work.png](docs/screenshots/02-work.png)
-![99-light.png](docs/screenshots/99-light.png)
-
 
 <!-- showcase:end -->
 

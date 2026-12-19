@@ -46,6 +46,12 @@ The front page of Monoframe: a digital business card and short resume of Orin Ni
 
 A floating dock holds light/dark, EN/NL, Contact and Save contact. Printing gives a clean A4 page.
 
+## Tray
+
+The Monoframe tray starts, stops and watches the site on port 8790.
+
+![Monoframe tray menu](docs/screenshots/03-tray-menu.png)
+
 ## Run
 ```
 node server.mjs

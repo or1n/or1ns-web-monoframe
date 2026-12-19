@@ -8,7 +8,7 @@
 //   "Experience and education": a filterable timeline (8) + roots (4)
 import { initSite, vcard, download } from "/shared/js/site-kit.mjs";
 import { TEXT, CONTACT, STACK } from "./content.mjs";
-import { html, svg as svgT, nothing, fresh } from "/shared/js/view.mjs";
+import { html, svg as svgT, nothing, fresh, sty } from "/shared/js/view.mjs";
 /** @param {string} s @returns {any} */
 const $ = (s) => document.querySelector(s);
 const pad = (n) => String(n).padStart(2, "0");
@@ -37,7 +37,7 @@ function render(lang) {
   document.title = t.title;
   $("#status").textContent = t.status;
 
-  const hero = html`<section class="sk-card mf-hero sk-reveal" style="--span:8">
+  const hero = html`<section class="sk-card mf-hero sk-reveal" ${sty("--span:8")}>
       <span class="sk-kicker">Monoframe</span>
       <h1 class="mf-name">${t.name}</h1>
       <ul class="mf-roles">${t.roles.map((r) => html`<li>${r}</li>`)}</ul>
@@ -51,7 +51,7 @@ function render(lang) {
       <a class="sk-row__value" href=${href} target=${ext ? "_blank" : nothing} rel=${ext ? "noopener" : nothing}>${text}</a>
       ${copy ? html`<button type="button" class="sk-btn sk-btn--icon" data-sk-copy=${copy} data-sk-copied=${c.copied} aria-label=${c.copy + ": " + text}>${svg("copy")}</button>` : html`<a class="sk-btn sk-btn--icon" href=${href} target=${ext ? "_blank" : nothing} rel=${ext ? "noopener" : nothing} aria-label=${label}>${icon}</a>`}
     </li>`;
-  const contact = html`<section class="sk-card mf-contact sk-reveal" id="contact" style="--span:4">
+  const contact = html`<section class="sk-card mf-contact sk-reveal" id="contact" ${sty("--span:4")}>
       <span class="sk-kicker">${c.kicker}</span>
       <ul class="sk-rows">
         ${line(svg("mail"), c.email, "mailto:" + CONTACT.email, CONTACT.email, CONTACT.email)}
@@ -66,7 +66,7 @@ function render(lang) {
       </div>
     </section>`;
 
-  const caps = t.caps.map((x, i) => html`<article class="sk-card mf-cap sk-reveal" style="--span:4;--span-md:3">
+  const caps = t.caps.map((x, i) => html`<article class="sk-card mf-cap sk-reveal" ${sty("--span:4;--span-md:3")}>
       <span class="sk-index">${pad(i + 1)}</span>
       <span class="mf-ico">${svg(x.k)}</span>
       <h3>${x.t}</h3>
@@ -74,7 +74,7 @@ function render(lang) {
       <ul class="sk-meta">${STACK[x.k].map((v) => html`<li class="sk-chip">${v}</li>`)}</ul>
     </article>`);
 
-  const projects = t.projects.map((p, i) => html`<article class="sk-card mf-project sk-reveal" style=${`--span:${i < 2 ? 6 : 4};--span-md:${i < 2 ? 6 : 3}`}>
+  const projects = t.projects.map((p, i) => html`<article class="sk-card mf-project sk-reveal" ${sty(`--span:${i < 2 ? 6 : 4};--span-md:${i < 2 ? 6 : 3}`)}>
       <span class="sk-index">${pad(i + 1)}</span>
       <h3>${p.t}</h3>
       <p>${p.d}</p>
@@ -82,7 +82,7 @@ function render(lang) {
     </article>`);
 
   const f = t.filters;
-  const timeline = html`<section class="sk-card mf-path sk-reveal" style="--span:8">
+  const timeline = html`<section class="sk-card mf-path sk-reveal" ${sty("--span:8")}>
       <div class="mf-path__head">
         <span class="sk-kicker">${t.sections.path}</span>
         <span class="sk-seg sk-noprint" role="group" aria-label=${t.sections.path}>${["all", "work", "edu"].map((k) => html`<button type="button" data-filter=${k} aria-pressed=${String(filter === k)}>${f[k]}</button>`)}</span>
@@ -93,7 +93,7 @@ function render(lang) {
           ${e.d ? html`<p class="sk-tl__body">${e.d}</p>` : nothing}
         </li>`)}</ol>
     </section>`;
-  const roots = html`<section class="sk-card mf-roots sk-reveal" style="--span:4">
+  const roots = html`<section class="sk-card mf-roots sk-reveal" ${sty("--span:4")}>
       <span class="sk-kicker">${t.sections.roots}</span>
       <p class="mf-roots__big">2002 → ${new Date().getFullYear()}</p>
       <p>${t.roots}</p>

@@ -19,18 +19,18 @@
 
 ### Screenshots
 
-| Screenshot (planned) | File | What it shows |
+| Screenshot | File | What it shows |
 | --- | --- | --- |
 | 01-hero | `docs/screenshots/01-hero.png` | Hero block |
 | 02-work | `docs/screenshots/02-work.png` | Selected work |
 | 99-light | `docs/screenshots/99-light.png` | Light theme |
 
 Dark theme, transparent PNG, one isolated element, rounded corners, tight crop; one light-theme shot per repo.
-<!-- screenshot slot: uncomment when the files exist
+
 ![01-hero.png](docs/screenshots/01-hero.png)
 ![02-work.png](docs/screenshots/02-work.png)
 ![99-light.png](docs/screenshots/99-light.png)
--->
+
 
 <!-- showcase:end -->
 

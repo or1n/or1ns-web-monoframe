@@ -107,6 +107,7 @@ function render(lang) {
   $("#dock-theme").setAttribute("aria-label", t.dock.theme);
   $("#dock-lang").setAttribute("aria-label", t.dock.lang);
   $("#dock-contact .sk-btn__label").textContent = t.dock.contact;
+  $("#dock-contact").setAttribute("aria-label", t.dock.contact);
   $("#dock-vcf").setAttribute("aria-label", t.dock.save); $("#dock-vcf").title = t.dock.save;
 }
 

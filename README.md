@@ -21,6 +21,8 @@
 
 **Stack.** Front end: static HTML, CSS and ES modules, flat non-pixel theme, bilingual. Back end: a small Node 26 static server on port 8790 (any static host works too).
 
+**Coding methods.** A static site on the shared site kit: no data load, strict CSP, lit-html under Trusted Types, own non-pixel theme.
+
 <!-- showcase:end -->
 
 The front page of Monoframe: a digital business card and short resume of Orin Nickolay Mons, in English and Dutch.

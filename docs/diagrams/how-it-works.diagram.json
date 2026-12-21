@@ -1,0 +1,85 @@
+{
+  "title": "Monoframe: how it works",
+  "subtitle": "A static site on the shared site kit",
+  "alt": "Monoframe: how it works",
+  "columns": [
+    {
+      "nodes": [
+        {
+          "id": "n0",
+          "title": "Browser",
+          "role": "component",
+          "row": 0,
+          "lines": [
+            "EN / NL, light / dark",
+            "flat theme + loading screen"
+          ]
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "n1",
+          "title": "Suite server :8790",
+          "role": "component",
+          "row": 0,
+          "lines": [
+            "allow-list of file types"
+          ]
+        },
+        {
+          "id": "n4",
+          "title": "Refused",
+          "role": "component",
+          "row": 1,
+          "lines": [
+            "server.mjs, tray, data"
+          ]
+        }
+      ]
+    },
+    {
+      "nodes": [
+        {
+          "id": "n2",
+          "title": "Page files",
+          "role": "component",
+          "row": 0,
+          "lines": [
+            "content.mjs + site.mjs"
+          ]
+        },
+        {
+          "id": "n3",
+          "title": "Shared site kit",
+          "role": "component",
+          "row": 1,
+          "lines": [
+            "site.css, site-kit.mjs"
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1"
+    },
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n3",
+      "to": "n2",
+      "style": "optional"
+    },
+    {
+      "from": "n1",
+      "to": "n4",
+      "style": "never"
+    }
+  ]
+}

@@ -1,35 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 368" width="934" height="368" role="img" aria-label="Monoframe: how it works" font-family="Segoe UI, system-ui, -apple-system, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 712 392" width="712" height="392" role="img" aria-label="Monoframe: how it works" font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif">
 <title>Monoframe: how it works</title>
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker></defs>
-<rect width="934" height="368" rx="14" fill="#0d1117"/>
-<text x="30" y="34" fill="#f0f6fc" font-size="19" font-weight="700">Monoframe: how it works</text>
-<text x="30" y="54" fill="#8b949e" font-size="13">A static site on the shared site kit</text>
-<path d="M244 103H360" fill="none" stroke="#9aa7b4" stroke-width="1.8" marker-end="url(#a)"/>
-<path d="M574 103H690" fill="none" stroke="#9aa7b4" stroke-width="1.8" marker-end="url(#a)"/>
-<path d="M797 188V136" fill="none" stroke="#8b949e" stroke-width="1.8" stroke-dasharray="8 5" marker-end="url(#a)"/>
-<path d="M467 136V188" fill="none" stroke="#f85149" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#a)"/>
-<rect x="30" y="70" width="214" height="66" rx="9" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
-<rect x="30" y="80" width="4" height="46" rx="2" fill="#3fb950"/>
-<text x="46" y="97" fill="#f0f6fc" font-size="14.5" font-weight="650">Browser</text>
-<text x="46" y="112" fill="#a9b4c0" font-size="11.5">EN / NL, light / dark</text>
-<text x="46" y="126" fill="#a9b4c0" font-size="11.5">flat theme + loading screen</text>
-<rect x="360" y="70" width="214" height="66" rx="9" fill="#161b22" stroke="#bc8cff" stroke-width="1.6"/>
-<rect x="360" y="80" width="4" height="46" rx="2" fill="#bc8cff"/>
-<text x="376" y="97" fill="#f0f6fc" font-size="14.5" font-weight="650">Suite server :8790</text>
-<text x="376" y="116" fill="#a9b4c0" font-size="11.5">allow-list of file types</text>
-<rect x="690" y="70" width="214" height="66" rx="9" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
-<rect x="690" y="80" width="4" height="46" rx="2" fill="#3fb950"/>
-<text x="706" y="97" fill="#f0f6fc" font-size="14.5" font-weight="650">Page files</text>
-<text x="706" y="116" fill="#a9b4c0" font-size="11.5">content.mjs + site.mjs</text>
-<rect x="690" y="188" width="214" height="66" rx="9" fill="#161b22" stroke="#bc8cff" stroke-width="1.6"/>
-<rect x="690" y="198" width="4" height="46" rx="2" fill="#bc8cff"/>
-<text x="706" y="215" fill="#f0f6fc" font-size="14.5" font-weight="650">Shared site kit</text>
-<text x="706" y="234" fill="#a9b4c0" font-size="11.5">site.css, site-kit.mjs</text>
-<rect x="360" y="188" width="214" height="66" rx="9" fill="none" stroke="#f85149" stroke-width="1.6" stroke-dasharray="6 4"/>
-<rect x="360" y="198" width="4" height="46" rx="2" fill="#f85149"/>
-<text x="376" y="215" fill="#f0f6fc" font-size="14.5" font-weight="650">Refused</text>
-<text x="376" y="234" fill="#a9b4c0" font-size="11.5">server.mjs, tray, data</text>
-<path d="M30 346h34" stroke="#9aa7b4" stroke-width="1.8" marker-end="url(#a)"/><text x="72" y="350" fill="#8b949e" font-size="11.5">data flow</text>
-<path d="M150 346h34" stroke="#8b949e" stroke-width="1.8" stroke-dasharray="8 5" marker-end="url(#a)"/><text x="192" y="350" fill="#8b949e" font-size="11.5">read only / optional</text>
-<path d="M330 346h34" stroke="#f85149" stroke-width="1.8" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#a)"/><text x="372" y="350" fill="#8b949e" font-size="11.5">never / refused</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa7b4"/></marker></defs>
+<rect width="712" height="392" rx="14" fill="#0d1117"/>
+<text x="30" y="36" fill="#f0f6fc" font-size="19" font-weight="700">Monoframe: how it works</text>
+<text x="30" y="58" fill="#8b949e" font-size="13">A static site on the shared site kit</text>
+<path d="M236 166L280 166" fill="none" stroke="#9aa7b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M466 161L510 161" fill="none" stroke="#9aa7b4" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M596 250L596 196" fill="none" stroke="#8b949e" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="8 5" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M373 196L373 250" fill="none" stroke="#f85149" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="30" y="128" width="206" height="76" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="42" y="151" fill="#f0f6fc" font-size="13.5" font-weight="700">Browser</text>
+<text x="42" y="173" fill="#8b949e" font-size="12">EN / NL, light / dark</text>
+<text x="42" y="189" fill="#8b949e" font-size="12">flat theme + loading screen</text>
+<rect x="280" y="136" width="186" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="292" y="159" fill="#f0f6fc" font-size="13.5" font-weight="700">Suite server :8790</text>
+<text x="292" y="181" fill="#8b949e" font-size="12">allow-list of file types</text>
+<rect x="280" y="250" width="186" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="292" y="273" fill="#f0f6fc" font-size="13.5" font-weight="700">Refused</text>
+<text x="292" y="295" fill="#8b949e" font-size="12">server.mjs, tray, data</text>
+<rect x="510" y="136" width="172" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="522" y="159" fill="#f0f6fc" font-size="13.5" font-weight="700">Page files</text>
+<text x="522" y="181" fill="#8b949e" font-size="12">content.mjs + site.mjs</text>
+<rect x="510" y="250" width="172" height="60" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+<text x="522" y="273" fill="#f0f6fc" font-size="13.5" font-weight="700">Shared site kit</text>
+<text x="522" y="295" fill="#8b949e" font-size="12">site.css, site-kit.mjs</text>
+<rect x="30" y="329" width="14" height="12" rx="3" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/><text x="50" y="340" fill="#8b949e" font-size="11">Part of the app</text>
+<path d="M30 359h30" stroke="#9aa7b4" stroke-width="1.6" fill="none" marker-end="url(#a)"/><text x="68" y="362" fill="#8b949e" font-size="11">Data flow</text>
+<path d="M153.44 359h30" stroke="#8b949e" stroke-width="1.6" stroke-dasharray="8 5" stroke-linecap="round" fill="none" marker-end="url(#a)"/><text x="191.44" y="362" fill="#8b949e" font-size="11">Read only or optional</text>
+<path d="M350.8 359h30" stroke="#f85149" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round" fill="none" marker-end="url(#a)"/><text x="388.8" y="362" fill="#8b949e" font-size="11">Never or refused</text>
 </svg>

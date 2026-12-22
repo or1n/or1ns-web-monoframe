@@ -103,12 +103,8 @@ function render(lang) {
   fresh(html`${hero}${contact}<h2 class="sk-section-title">${t.sections.what}</h2>${caps}<h2 class="sk-section-title">${t.sections.work}</h2>${projects}<h2 class="sk-section-title">${t.sections.path}</h2>${timeline}${roots}`, $("#app"));
   $("#foot").textContent = `© ${new Date().getFullYear()} ${t.footer}`;
 
-  // dock labels follow the language
-  $("#dock-theme").setAttribute("aria-label", t.dock.theme);
-  $("#dock-lang").setAttribute("aria-label", t.dock.lang);
+  // dock labels and tooltips follow the language (the site kit sets the [data-sk-label] ones from dockLabels)
   $("#dock-contact .sk-btn__label").textContent = t.dock.contact;
-  $("#dock-contact").setAttribute("aria-label", t.dock.contact);
-  $("#dock-vcf").setAttribute("aria-label", t.dock.save); $("#dock-vcf").title = t.dock.save;
 }
 
 // timeline filter: only hides rows, no redraw
@@ -123,4 +119,5 @@ document.addEventListener("click", (e) => {
 const saveVcf = () => download("monoframe.vcf", vcard({ first: "Orin", last: "Mons", name: "Orin Nickolay Mons", org: "Monoframe", title: TEXT[site.lang].roles.slice(0, 3).join(", "), email: CONTACT.email, phone: CONTACT.tel, url: CONTACT.github, city: "Harderwijk", country: "Netherlands", note: "KvK " + CONTACT.kvk }), "text/vcard");
 document.addEventListener("click", (e) => { if (/** @type {any} */ (e.target).closest("[data-vcf], #dock-vcf")) saveVcf(); });
 
-const site = initSite({ key: "monoframe", langs: ["en", "nl"], render });
+const dockLabels = (l) => { const d = TEXT[l].dock; return { theme: d.theme, lang: d.lang, pos: d.pos, bug: d.bug, contact: d.contact, save: d.save, langNames: d.names }; };
+const site = initSite({ key: "monoframe", suite: "monoframe", render, labels: dockLabels });

@@ -56,7 +56,7 @@ export const TEXT = {
     ],
     roots: "Building on the web since 2006, writing code and automation since 2018, smart home and Arduino robotics, Android and Linux tinkering, and as a teenager game servers, Flash games and reverse engineering.",
     footer: "Monoframe · KvK " + CONTACT.kvk + " · Harderwijk, the Netherlands",
-    dock: { theme: "Light or dark", contact: "Contact", save: "Save contact", lang: "Language" },
+    dock: { theme: "Switch between light and dark", contact: "Contact", save: "Save contact", lang: "Language", pos: "Move this menu: bottom, left or right", bug: "Report a bug on GitHub", names: { en: "English", nl: "Dutch (Nederlands)" } },
   },
   nl: {
     title: "Monoframe · Orin Nickolay Mons",
@@ -95,7 +95,7 @@ export const TEXT = {
     ],
     roots: "Sinds 2006 bouw ik aan het web, sinds 2018 schrijf ik code en automatisering, met domotica en Arduino-robotica, Android- en Linux-projecten, en als tiener gameservers, Flash-games en reverse engineering.",
     footer: "Monoframe · KvK " + CONTACT.kvk + " · Harderwijk",
-    dock: { theme: "Licht of donker", contact: "Contact", save: "Contact opslaan", lang: "Taal" },
+    dock: { theme: "Wisselen tussen licht en donker", contact: "Contact", save: "Contact opslaan", lang: "Taal", pos: "Verplaats dit menu: onder, links of rechts", bug: "Meld een fout op GitHub", names: { en: "Engels (English)", nl: "Nederlands" } },
   },
 };
 

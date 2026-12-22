@@ -88,6 +88,8 @@ Then open http://127.0.0.1:8790/. Needs Node 22 or newer; no packages.
 - **Served by the shared suite server** (`createSuite`, port 8790) with the strict CSP and Trusted Types of every suite. `server.mjs` serves only page files (allow-list by extension, `server.mjs`, `tray` and `data` refused) and `/shared/`; pages carry fingerprinted `?v=` links and js/css with the current fingerprint are kept a year (`serveAppFile` in `shared/node/asset-links.mjs`); the page itself is `no-cache` (ETag, 304) and JS imports stay plain, so they revalidate. Any static web server can host the same files with `/shared/` next to them.
 - **No tests of its own**; its server logic is the shared suite server, covered by `shared/node/suite-server.test.mjs`.
 
+- Theme and language: the dock has a light/dark toggle (follows the OS until you choose) and an EN/NL toggle, both from the shared library (`shared/js/suite-config.mjs`, `i18n.mjs`, `site-kit.mjs`); all page text is in `js/content.mjs` in both languages, checked by `js/content.test.mjs`.
+
 ## Security and licence
 
 - Your data stays on your computer: the data folder, databases, logs, tokens and exports are git-ignored and never committed. Report a problem privately through GitHub security advisories.

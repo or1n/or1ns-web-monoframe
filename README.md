@@ -37,6 +37,14 @@ The front page of Monoframe: a digital business card and short resume of Orin Ni
 
 A floating dock holds light/dark, EN/NL, Contact and Save contact. Printing gives a clean A4 page.
 
+## Screenshots
+
+Dark theme, menu on the left, 1440 x 900. Personal data is covered with black boxes.
+
+Monoframe: the public one-page site. Name, bio and contact details are covered.
+
+<img src="docs/screenshots/monoframe.png" width="900" alt="Monoframe">
+
 ## Features
 
 ### Hero

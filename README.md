@@ -45,6 +45,12 @@ Monoframe: the public one-page site. Name, bio and contact details are covered.
 
 <img src="docs/screenshots/monoframe.png" width="900" alt="Monoframe">
 
+Wide screens: the same page at 1440 and 3840 wide.
+
+<img src="docs/screenshots/monoframe-1440.png" width="900" alt="Monoframe at 1440 wide">
+
+<img src="docs/screenshots/monoframe-3840.png" width="900" alt="Monoframe at 3840 wide">
+
 ## Features
 
 ### Hero

@@ -2,10 +2,48 @@
   "label": "Monoframe",
   "icon": "monoframe.ico",
   "servers": [
-    { "id": "monoframe", "name": "Monoframe site", "folder": "..", "script": "server.mjs", "port": 8790,
-      "watch": [".."],
+    {
+      "id": "monoframe",
+      "name": "Monoframe site",
+      "folder": "..",
+      "script": "server.mjs",
+      "port": 8790,
+      "watch": [
+        ".."
+      ],
+      "restartIgnore": [
+        "**/*.test.mjs",
+        "**/*.test.js",
+        "**/tests/**",
+        "**/web/**",
+        "**/docs/**",
+        "**/data/**",
+        "**/logs/**",
+        "**/dist/**",
+        "**/bin/**",
+        "**/obj/**",
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/*.md",
+        "**/*.png",
+        "**/*.jpg",
+        "**/*.svg",
+        "**/*.ico",
+        "**/*.css",
+        "**/*.html",
+        "**/*.log",
+        "**/*.tmp",
+        "**/*.db",
+        "**/*.db-wal",
+        "**/*.db-shm",
+        "**/*.db-journal"
+      ],
       "pages": [
-        { "name": "Monoframe", "url": "http://127.0.0.1:8790/" }
-      ] }
+        {
+          "name": "Monoframe",
+          "url": "http://127.0.0.1:8790/"
+        }
+      ]
+    }
   ]
 }

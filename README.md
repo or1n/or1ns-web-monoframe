@@ -2,7 +2,7 @@
 
 **A bilingual business-card site for a design and photography studio**
 
-![Node 26](https://img.shields.io/badge/Node_26-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white) ![lit-html](https://img.shields.io/badge/lit--html-324FFF?style=flat-square&logo=lit&logoColor=white) ![no build step](https://img.shields.io/badge/no_build_step-555555?style=flat-square) [![Attribution License](https://img.shields.io/badge/licence-Attribution-blue?style=flat-square)](LICENSE)
+![Node 26](https://img.shields.io/badge/Node_26-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white) ![lit-html](https://img.shields.io/badge/lit--html-324FFF?style=flat-square&logo=lit&logoColor=white) ![no build step](https://img.shields.io/badge/no_build_step-555555?style=flat-square) [![Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue?style=flat-square)](LICENSE)
 
 [What it does](#what-it-does) · [Features](#features) · [How it is built](#how-it-is-built) · [Run](#run) · [Security](#security) · [Credits](#credits-and-licence)
 
@@ -77,7 +77,7 @@ Wide screens: the same page at 1440 and 3840 wide.
 - **A static site, not an app.** No database, no API, no user data. Plain HTML, CSS and ES modules; no framework or build step. It replaced the earlier Next.js version.
 - **Content is data.** `js/content.mjs` holds every text in English and Dutch; `js/site.mjs` lays out the page; the look and behaviour (bento grid, spotlight cards, dock, timeline, print CSS, theme, language, reveal on scroll, copy, vCard) come from the shared site kit: `shared/design/site.css` and `shared/js/site-kit.mjs`.
 - **Served by the shared suite server** (`createSuite`, port 8790) with the strict CSP and Trusted Types of every suite. `server.mjs` serves only page files (allow-list by extension, `server.mjs`, `tray` and `data` refused) and `/shared/`; pages carry fingerprinted `?v=` links and js/css with the current fingerprint are kept a year (`serveAppFile` in `shared/node/asset-links.mjs`); the page itself is `no-cache` (ETag, 304) and JS imports stay plain, so they revalidate. Any static web server can host the same files with `/shared/` next to them.
-- **No tests of its own**; its server logic is the shared suite server, covered by `shared/node/suite-server.test.mjs`.
+- **One test** checks that both languages have the same keys (`js/content.test.mjs`); the server is covered by `shared/node/suite-server.test.mjs`.
 - Theme and language: the dock has a light/dark toggle (follows the OS until you choose) and an EN/NL toggle, both from the shared library (`shared/js/suite-config.mjs`, `i18n.mjs`, `site-kit.mjs`); all page text is in `js/content.mjs` in both languages, checked by `js/content.test.mjs`.
 
 </details>
@@ -92,6 +92,16 @@ node monoframe/server.mjs
 
 Then open `http://127.0.0.1:8790/`.
 
+A Windows tray can start it: `shared\tray\publish.ps1 -Only monoframe`.
+
+<details>
+<summary><b>Tray menu</b></summary>
+<br>
+
+<img src="docs/screenshots/03-tray-menu.png" width="360" alt="Monoframe tray menu">
+
+</details>
+
 ## Security
 
 Nothing is stored or collected. The contact details on the page are public on purpose.
@@ -104,7 +114,7 @@ Report a problem privately through this repository's GitHub security advisories.
 
 ## Credits and licence
 
-Code and design by or1n. Licensed under the [Attribution License](LICENSE); third-party material is listed in [CREDITS.md](CREDITS.md).
+Code and design by or1n, under the [Apache License 2.0](LICENSE) ([NOTICE](NOTICE)). Third-party material is listed in [CREDITS.md](CREDITS.md) and keeps its own terms.
 
 <!-- shared:begin -->
 > [!NOTE]

@@ -9,34 +9,11 @@
       "script": "server.mjs",
       "port": 8790,
       "watch": [
-        ".."
+        "..",
+        "../../shared/node"
       ],
-      "restartIgnore": [
-        "**/*.test.mjs",
-        "**/*.test.js",
-        "**/tests/**",
-        "**/web/**",
-        "**/docs/**",
-        "**/data/**",
-        "**/logs/**",
-        "**/dist/**",
-        "**/bin/**",
-        "**/obj/**",
-        "**/node_modules/**",
-        "**/.git/**",
-        "**/*.md",
-        "**/*.png",
-        "**/*.jpg",
-        "**/*.svg",
-        "**/*.ico",
-        "**/*.css",
-        "**/*.html",
-        "**/*.log",
-        "**/*.tmp",
-        "**/*.db",
-        "**/*.db-wal",
-        "**/*.db-shm",
-        "**/*.db-journal"
+      "clientOnly": [
+        "**/monoframe/js/**"
       ],
       "pages": [
         {

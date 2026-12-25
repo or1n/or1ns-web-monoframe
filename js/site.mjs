@@ -8,7 +8,7 @@
 //   "Experience and education": a filterable timeline (8) + roots (4)
 import { initSite, vcard, download } from "/shared/js/site-kit.mjs";
 import { TEXT, CONTACT, STACK } from "./content.mjs";
-import { html, svg as svgT, nothing, fresh, sty } from "/shared/js/view.mjs";
+import { html, svg as svgT, nothing, draw, sty } from "/shared/js/view.mjs";
 /** @param {string} s @returns {any} */
 const $ = (s) => document.querySelector(s);
 const pad = (n) => String(n).padStart(2, "0");
@@ -35,9 +35,11 @@ let filter = "all";
 function render(lang) {
   const t = TEXT[lang];
   document.title = t.title;
+  $('meta[name="description"]').setAttribute("content", t.description);
+  $(".sk-dock").setAttribute("aria-label", t.dock.nav);
   $("#status").textContent = t.status;
 
-  const hero = html`<section class="sk-card mf-hero sk-reveal" ${sty("--span:8")}>
+  const hero = html`<section class="sk-card mf-hero" ${sty("--span:8")}>
       <span class="sk-kicker">Monoframe</span>
       <h1 class="mf-name">${t.name}</h1>
       <ul class="mf-roles">${t.roles.map((r) => html`<li>${r}</li>`)}</ul>
@@ -49,9 +51,9 @@ function render(lang) {
   const line = (icon, label, href, text, copy, ext) => html`<li class="sk-row">
       <span class="sk-row__label">${label}</span>
       <a class="sk-row__value" href=${href} target=${ext ? "_blank" : nothing} rel=${ext ? "noopener" : nothing}>${text}</a>
-      ${copy ? html`<button type="button" class="sk-btn sk-btn--icon" data-sk-copy=${copy} data-sk-copied=${c.copied} aria-label=${c.copy + ": " + text}>${svg("copy")}</button>` : html`<a class="sk-btn sk-btn--icon" href=${href} target=${ext ? "_blank" : nothing} rel=${ext ? "noopener" : nothing} aria-label=${label}>${icon}</a>`}
+      ${copy ? html`<button type="button" class="sk-btn sk-btn--icon sk-noprint" data-sk-copy=${copy} data-sk-copied=${c.copied} aria-label=${c.copy + ": " + text}>${svg("copy")}</button>` : html`<a class="sk-btn sk-btn--icon sk-noprint" href=${href} target=${ext ? "_blank" : nothing} rel=${ext ? "noopener" : nothing} aria-label=${label}>${icon}</a>`}
     </li>`;
-  const contact = html`<section class="sk-card mf-contact sk-reveal" id="contact" ${sty("--span:4")}>
+  const contact = html`<section class="sk-card mf-contact" id="contact" ${sty("--span:4")}>
       <span class="sk-kicker">${c.kicker}</span>
       <ul class="sk-rows">
         ${line(svg("mail"), c.email, "mailto:" + CONTACT.email, CONTACT.email, CONTACT.email)}
@@ -59,7 +61,7 @@ function render(lang) {
         ${line(svg("chat"), c.whatsapp, CONTACT.whatsapp, CONTACT.whatsappText, null, true)}
         ${line(GITHUB, c.github, CONTACT.github, CONTACT.githubText, null, true)}
       </ul>
-      <div class="mf-actions">
+      <div class="mf-actions sk-noprint">
         <a class="sk-btn sk-btn--primary" href=${"mailto:" + CONTACT.email}>${svg("mail")}${c.mail}</a>
         <button type="button" class="sk-btn" data-vcf>${c.save}</button>
         <a class="sk-btn sk-btn--icon" href=${CONTACT.github} target="_blank" rel="noopener" aria-label="GitHub">${GITHUB}</a>
@@ -84,7 +86,6 @@ function render(lang) {
   const f = t.filters;
   const timeline = html`<section class="sk-card mf-path sk-reveal" ${sty("--span:8")}>
       <div class="mf-path__head">
-        <span class="sk-kicker">${t.sections.path}</span>
         <span class="sk-seg sk-noprint" role="group" aria-label=${t.sections.path}>${["all", "work", "edu"].map((k) => html`<button type="button" data-filter=${k} aria-pressed=${String(filter === k)}>${f[k]}</button>`)}</span>
       </div>
       <ol class="sk-timeline">${t.timeline.map((e) => html`<li class="sk-tl" data-kind=${e.kind} ?hidden=${filter !== "all" && filter !== e.kind}>
@@ -99,8 +100,8 @@ function render(lang) {
       <p>${t.roots}</p>
     </section>`;
 
-  // drawn fresh: the site kit's reveal and spotlight attach to the new cards
-  fresh(html`${hero}${contact}<h2 class="sk-section-title">${t.sections.what}</h2>${caps}<h2 class="sk-section-title">${t.sections.work}</h2>${projects}<h2 class="sk-section-title">${t.sections.path}</h2>${timeline}${roots}`, $("#app"));
+  // the first draw replaces the no-script text; a language switch only updates the words, so nothing fades in again
+  draw(html`${hero}${contact}<h2 class="sk-section-title">${t.sections.what}</h2>${caps}<h2 class="sk-section-title">${t.sections.work}</h2>${projects}<h2 class="sk-section-title">${t.sections.path}</h2>${timeline}${roots}`, $("#app"));
   $("#foot").textContent = `© ${new Date().getFullYear()} ${t.footer}`;
 
   // dock labels and tooltips follow the language (the site kit sets the [data-sk-label] ones from dockLabels)
@@ -120,4 +121,6 @@ const saveVcf = () => download("monoframe.vcf", vcard({ first: "Orin", last: "Mo
 document.addEventListener("click", (e) => { if (/** @type {any} */ (e.target).closest("[data-vcf], #dock-vcf")) saveVcf(); });
 
 const dockLabels = (l) => { const d = TEXT[l].dock; return { theme: d.theme, lang: d.lang, pos: d.pos, bug: d.bug, contact: d.contact, save: d.save, langNames: d.names }; };
+// the buttons that need scripts are hidden in the page itself
+document.querySelectorAll(".sk-dock [hidden]").forEach((el) => el.removeAttribute("hidden"));
 const site = initSite({ key: "monoframe", suite: "monoframe", render, labels: dockLabels });

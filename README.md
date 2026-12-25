@@ -64,10 +64,10 @@ Wide screens: the same page at 1440 and 3840 wide.
 | Layer | How |
 | --- | --- |
 | **Front end** | Static HTML, CSS and ES modules on the shared site kit; Trusted Types and a strict CSP |
-| **Back end** | A small Node static server on port 8790; any static host works |
+| **Back end** | A small Node static server on port 8790; a static host needs the same headers (see Security) |
 | **Data** | No database, no API, no user data: every text lives in `js/content.mjs` |
 | **Speed** | Fingerprinted files cached for a year, ETag revalidation (304), gzip and brotli |
-| **Safety** | Serves page files from an allow-list only |
+| **Safety** | Serves the page, its icon, `css/` and `js/` only; own strict CSP |
 | **Quality** | Both languages are checked for the same keys |
 
 <details>
@@ -76,8 +76,8 @@ Wide screens: the same page at 1440 and 3840 wide.
 
 - **A static site, not an app.** No database, no API, no user data. Plain HTML, CSS and ES modules; no framework or build step. It replaced the earlier Next.js version.
 - **Content is data.** `js/content.mjs` holds every text in English and Dutch; `js/site.mjs` lays out the page; the look and behaviour (bento grid, spotlight cards, dock, timeline, print CSS, theme, language, reveal on scroll, copy, vCard) come from the shared site kit: `shared/design/site.css` and `shared/js/site-kit.mjs`.
-- **Served by the shared suite server** (`createSuite`, port 8790) with the strict CSP and Trusted Types of every suite. `server.mjs` serves only page files (allow-list by extension, `server.mjs`, `tray` and `data` refused) and `/shared/`; pages carry fingerprinted `?v=` links and js/css with the current fingerprint are kept a year (`serveAppFile` in `shared/node/asset-links.mjs`); the page itself is `no-cache` (ETag, 304) and JS imports stay plain, so they revalidate. Any static web server can host the same files with `/shared/` next to them.
-- **One test** checks that both languages have the same keys (`js/content.test.mjs`); the server is covered by `shared/node/suite-server.test.mjs`.
+- **Served by the shared suite server** (`createSuite`, port 8790) with the strict CSP and Trusted Types of every suite. `server.mjs` serves only page files (the allow-list in `allow.mjs`) and `/shared/`; pages carry fingerprinted `?v=` links and js/css with the current fingerprint are kept a year (`serveAppFile` in `shared/node/asset-links.mjs`); the page itself is `no-cache` (ETag, 304) and JS imports stay plain, so they revalidate. A static web server can host the same files with `/shared/` next to them, if it sends the security headers.
+- **One test** checks that both languages have the same keys (`js/content.test.mjs`); the allow-list by `allow.test.mjs` and the server by `shared/node/suite-*.test.mjs`.
 - Theme and language: the dock has a light/dark toggle (follows the OS until you choose) and an EN/NL toggle, both from the shared library (`shared/js/suite-config.mjs`, `i18n.mjs`, `site-kit.mjs`); all page text is in `js/content.mjs` in both languages, checked by `js/content.test.mjs`.
 
 </details>
@@ -104,7 +104,9 @@ A Windows tray can start it: `shared\tray\publish.ps1 -Only monoframe`.
 
 ## Security
 
-Nothing is stored or collected. The contact details on the page are public on purpose.
+No database, forms, accounts or analytics. The browser keeps the menu position (localStorage `monoframe.dock`) and, once you choose them, theme and language (cookies `suite_theme` and `suite_lang`, also in localStorage). The server logs refused, failed and slow requests with their address path, and the IP address of a client that is refused repeatedly; log files are capped per day and removed after 30 days (checked when the server starts). `/metrics`, the log and health details answer only on this PC. The contact details on the page are public on purpose.
+
+Hosting: behind a reverse proxy on the same PC, the proxy must send `X-Forwarded-For`, and `MSC_SECURITY` (or `shared/security.json`) needs `trustProxy: ["127.0.0.1"]` and `allowedHosts: ["<public name>"]`. Another web server must send the headers itself: `Content-Security-Policy` (see `allow.mjs`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`, `Permissions-Policy` and, over HTTPS, `Strict-Transport-Security`.
 
 Report a problem privately through this repository's GitHub security advisories.
 

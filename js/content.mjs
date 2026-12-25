@@ -20,7 +20,8 @@ const STACK = {
 
 export const TEXT = {
   en: {
-    title: "Monoframe · Orin Nickolay Mons",
+    title: "Monoframe · Design, CAD/BIM and photography in Harderwijk",
+    description: "Designer, CAD/BIM engineer, photographer, software and automation developer and data manager from Harderwijk.",
     status: "Available for projects · Harderwijk, NL",
     name: "Orin Nickolay Mons",
     roles: ["Designer", "CAD/BIM engineer", "Photographer", "Software & automation developer", "Data manager"],
@@ -56,10 +57,11 @@ export const TEXT = {
     ],
     roots: "Building on the web since 2006, writing code and automation since 2018, smart home and Arduino robotics, Android and Linux tinkering, and as a teenager game servers, Flash games and reverse engineering.",
     footer: "Monoframe · KvK " + CONTACT.kvk + " · Harderwijk, the Netherlands",
-    dock: { theme: "Switch between light and dark", contact: "Contact", save: "Save contact", lang: "Language", pos: "Move this menu: bottom, left or right", bug: "Report a bug on GitHub", names: { en: "English", nl: "Dutch (Nederlands)" } },
+    dock: { nav: "Page controls", theme: "Switch between light and dark", contact: "Contact", save: "Save contact", lang: "Language", pos: "Move this menu: bottom, left or right", bug: "Report a bug on GitHub", names: { en: "EN: English", nl: "NL: Dutch (Nederlands)" } },
   },
   nl: {
-    title: "Monoframe · Orin Nickolay Mons",
+    title: "Monoframe · Ontwerp, CAD/BIM en fotografie in Harderwijk",
+    description: "Ontwerper, CAD/BIM-engineer, fotograaf, software- en automatiseringsontwikkelaar en datamanager uit Harderwijk.",
     status: "Beschikbaar voor opdrachten · Harderwijk",
     name: "Orin Nickolay Mons",
     roles: ["Ontwerper", "CAD/BIM-engineer", "Fotograaf", "Software- en automatiseringsontwikkelaar", "Datamanager"],
@@ -95,7 +97,7 @@ export const TEXT = {
     ],
     roots: "Sinds 2006 bouw ik aan het web, sinds 2018 schrijf ik code en automatisering, met domotica en Arduino-robotica, Android- en Linux-projecten, en als tiener gameservers, Flash-games en reverse engineering.",
     footer: "Monoframe · KvK " + CONTACT.kvk + " · Harderwijk",
-    dock: { theme: "Wisselen tussen licht en donker", contact: "Contact", save: "Contact opslaan", lang: "Taal", pos: "Verplaats dit menu: onder, links of rechts", bug: "Meld een fout op GitHub", names: { en: "Engels (English)", nl: "Nederlands" } },
+    dock: { nav: "Paginaknoppen", theme: "Wisselen tussen licht en donker", contact: "Contact", save: "Contact opslaan", lang: "Taal", pos: "Verplaats dit menu: onder, links of rechts", bug: "Meld een fout op GitHub", names: { en: "EN: Engels (English)", nl: "NL: Nederlands" } },
   },
 };
 

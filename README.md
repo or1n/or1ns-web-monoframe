@@ -30,7 +30,7 @@ Wide screens: the same page at 1440 and 3840 wide.
 | Feature | What you get |
 | --- | --- |
 | **Hero** | Name, roles, short bio, KvK number and place. |
-| **Contact** | Copy buttons, WhatsApp, GitHub and a save as vCard (not pictured here, to keep the contact details out of this README). |
+| **Contact** | Copy buttons, WhatsApp, GitHub and a save as vCard (name, email, phone and registration number are blacked out in the screenshots). |
 | **Experience and education** | A timeline with a Work / Education filter. |
 | **Roots** | A short line on where the work comes from. |
 | **Dock** | Theme, language, Contact and Save contact, always in reach. English and Dutch, light and dark, and a clean A4 page when printed. |
@@ -104,7 +104,7 @@ A Windows tray can start it: `shared\tray\publish.ps1 -Only monoframe`.
 
 ## Security
 
-No database, forms, accounts or analytics. The browser keeps the menu position (localStorage `monoframe.dock`) and, once you choose them, theme and language (cookies `suite_theme` and `suite_lang`, also in localStorage). The server logs refused, failed and slow requests with their address path, and the IP address of a client that is refused repeatedly; log files are capped per day and removed after 30 days (checked when the server starts). `/metrics`, the log and health details answer only on this PC. The contact details on the page are public on purpose.
+No database, forms, accounts or analytics. The site may be indexed by search engines, and `/shared/` gives out only the files the page needs. The browser keeps the menu position (localStorage `monoframe.dock`) and, once you choose them, theme and language (cookies `suite_theme` and `suite_lang`, also in localStorage). The server logs refused, failed and slow requests with their address path, and the IP address of a client that is refused repeatedly; log files are capped per day and removed after 30 days (checked when the server starts). `/metrics`, the log and health details answer only on this PC. The contact details on the page are public on purpose.
 
 Hosting: behind a reverse proxy on the same PC, the proxy must send `X-Forwarded-For`, and `MSC_SECURITY` (or `shared/security.json`) needs `trustProxy: ["127.0.0.1"]` and `allowedHosts: ["<public name>"]`. Another web server must send the headers itself: `Content-Security-Policy` (see `allow.mjs`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`, `Permissions-Policy` and, over HTTPS, `Strict-Transport-Security`.
 

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { createSuite } from "../shared/node/suite-server.mjs";
 import { suitePort } from "../shared/node/suites.mjs";
 import { serveAppFile } from "../shared/node/asset-links.mjs";
-import { pageFile, CSP } from "./allow.mjs";
+import { pageFile, sharedFile, CSP } from "./allow.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SHARED = join(HERE, "..", "shared");
@@ -26,5 +26,5 @@ async function site(req, res) {
   } catch { return send(req, res, 404, "Not found", "text/plain; charset=utf-8"); }
 }
 
-const suite = createSuite({ name: "monoframe", port: PORT, logDir: join(HERE, "..", "data", "logs"), fallback: site, browserLog: false });   // the page sends no log lines: POST /api/log is off
+const suite = createSuite({ name: "monoframe", port: PORT, logDir: join(HERE, "..", "data", "logs"), fallback: site, browserLog: false, indexable: true, sharedFiles: sharedFile });   // the page sends no log lines: POST /api/log is off
 await suite.listen();

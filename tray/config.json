@@ -1,0 +1,26 @@
+{
+  "label": "Monoframe",
+  "icon": "monoframe.ico",
+  "servers": [
+    {
+      "id": "monoframe",
+      "name": "Monoframe site",
+      "folder": "..",
+      "script": "server.mjs",
+      "port": 8790,
+      "watch": [
+        "..",
+        "../../shared/node"
+      ],
+      "clientOnly": [
+        "**/monoframe/js/**"
+      ],
+      "pages": [
+        {
+          "name": "Monoframe",
+          "url": "http://127.0.0.1:8790/"
+        }
+      ]
+    }
+  ]
+}
